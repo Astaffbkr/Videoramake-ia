@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: videoremake-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATA_DIR
+        value: /tmp/data
+      - key: MAX_UPLOAD_MB
+        value: "40"
+      - key: DISABLE_TRANSCRIPTION
+        value: "true"
+      - key: WHISPER_MODEL
+        value: tiny
